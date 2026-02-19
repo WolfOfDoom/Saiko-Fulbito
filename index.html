@@ -50,6 +50,32 @@
             transform: rotate(-2deg);
         }
 
+        /* --- NUEVA ANIMACIÓN --- */
+        @keyframes spin-playful {
+
+            0%,
+            85% {
+                transform: rotate(5deg);
+            }
+
+            /* Se queda quieto la mayoría del tiempo */
+            90% {
+                transform: rotate(370deg);
+            }
+
+            /* Giro rápido extra */
+            95% {
+                transform: rotate(360deg);
+            }
+
+            /* Rebote pequeño */
+            100% {
+                transform: rotate(365deg);
+            }
+
+            /* Vuelve a la posición original (5deg en la siguiente vuelta) */
+        }
+
         .status-badge {
             position: absolute;
             bottom: -10px;
@@ -62,7 +88,10 @@
             border-radius: 10px;
             transform: rotate(5deg);
             box-shadow: 5px 5px 0px var(--rojo-suave);
+            animation: spin-playful 8s ease-in-out infinite;
         }
+
+        /* ----------------------- */
 
         .content {
             max-width: 1100px;
@@ -71,7 +100,7 @@
         }
 
         .video-section {
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
         .tv-frame {
@@ -90,12 +119,41 @@
             border: 0;
         }
 
+        /* --- ESTILOS PARA LAS SECCIONES SEPARADAS --- */
+        .group-title {
+            color: var(--amarillo-chill);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .group-title::before,
+        .group-title::after {
+            content: "";
+            height: 2px;
+            width: 30px;
+            background: var(--sofa);
+            display: block;
+        }
+
+        .channel-section {
+            margin-bottom: 50px;
+        }
+
+        /* ----------------------------------------- */
+
         .channel-selector {
             display: flex;
             flex-wrap: wrap;
             gap: 15px;
             justify-content: center;
-            margin-top: 20px;
         }
 
         .channel-pill {
@@ -191,8 +249,15 @@
             </div>
         </section>
 
-        <section>
-            <div class="channel-selector" id="pillBox">
+        <section class="channel-section">
+            <h3 class="group-title">Deportes en Vivo</h3>
+            <div class="channel-selector" id="sportsPills">
+            </div>
+        </section>
+
+        <section class="channel-section">
+            <h3 class="group-title">Pelis y Relax</h3>
+            <div class="channel-selector" id="moviePills">
             </div>
         </section>
     </main>
@@ -203,20 +268,32 @@
 
     <script>
         const CHANNELS = [
-            { id: 1, name: "TUDN MX", info: "LIGA MX", src: 'https://embed.saohgdasregions.fun/embed2/tudn.html' },
-            { id: 2, name: "AZTECA 7", info: "LIGA MX", src: "https://embed.ksdjugfsddeports.com/embed2/aztecadeportes.html" },
-            { id: 3, name: "TUDN USA", info: "LIGA MX / Concachafa", src: "https://streamtp10.com/global1.php?stream=tudn_usa" }
+            { id: 1, type: 'sports', name: "TUDN MX", info: "LIGA MX", src: 'https://embed.saohgdasregions.fun/embed2/tudn.html' },
+            { id: 2, type: 'sports', name: "AZTECA 7", info: "LIGA MX", src: "https://embed.ksdjugfsddeports.com/embed2/aztecadeportes.html" },
+            { id: 3, type: 'sports', name: "TUDN USA", info: "LIGA MX / Concachafa", src: "https://streamtp10.com/global1.php?stream=tudn_usa" },
+            { id: 4, type: 'sports', name: "Movistar LaLiga", info: "Futbol Vital", src: "https://embed.saohgdasregions.fun/embed2/movistarlaliga.html" },
+            { id: 5, type: 'sports', name: "FoxSports MX", info: "Deportes", src: "https://embed.saohgdasregions.fun/embed2/foxsportsmexico.html" },
+            // type: 'movies'
+            { id: 6, type: 'movies', name: "Star Channel", info: "Películas", src: "https://embed.saohgdasregions.fun/embed2/starchannel.html" },
+            { id: 7, type: 'movies', name: "Warner Bros TV", info: "Cine", src: "https://embed.saohgdasregions.fun/embed2/warnerchannel.html" },
+            { id: 8, type: 'movies', name: "Cartoon Network", info: "Caricaturas", src: "https://embed.saohgdasregions.fun/embed2/cartoonnetwork.html" }
         ];
 
         let activeId = null;
-        const pillBox = document.getElementById('pillBox');
+        // Referencias a LOS DOS contenedores nuevos
+        const sportsContainer = document.getElementById('sportsPills');
+        const moviesContainer = document.getElementById('moviePills');
+
         const frame = document.getElementById('mainStream');
         const title = document.getElementById('currentTitle');
         const desc = document.getElementById('currentDesc');
 
-        function render() {
-            pillBox.innerHTML = '';
-            CHANNELS.forEach(c => {
+        function renderButtons(container, typeFilter) {
+            container.innerHTML = '';
+            // Filtros por tipo xd
+            const filteredChannels = CHANNELS.filter(c => c.type === typeFilter);
+
+            filteredChannels.forEach(c => {
                 const pill = document.createElement('div');
                 pill.className = `channel-pill ${c.id === activeId ? 'active' : ''}`;
                 pill.innerHTML = `<span>${c.name}</span><small>${c.info}</small>`;
@@ -225,18 +302,25 @@
                     frame.src = c.src;
                     title.textContent = c.name;
                     desc.textContent = `Viendo ahora: ${c.info}`;
-                    render();
+                    renderAll();
                 };
-                pillBox.appendChild(pill);
+                container.appendChild(pill);
             });
         }
 
-        // Auto-carga el primero
+        function renderAll() {
+            renderButtons(sportsContainer, 'sports');
+            renderButtons(moviesContainer, 'movies');
+        }
+
+        // Auto-carga el primero veah
         activeId = CHANNELS[0].id;
         frame.src = CHANNELS[0].src;
         title.textContent = CHANNELS[0].name;
         desc.textContent = `Viendo ahora: ${CHANNELS[0].info}`;
-        render();
+
+        // Incia todo el render
+        renderAll();
     </script>
 </body>
 
