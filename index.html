@@ -7,446 +7,236 @@
     <title>Saiko Fulbito</title>
     <style>
         :root {
-            --bg: #0b0f1a;
-            --panel: rgba(255, 255, 255, .06);
-            --panel2: rgba(255, 255, 255, .10);
-            --text: rgba(255, 255, 255, .92);
-            --muted: rgba(255, 255, 255, .65);
-            --line: rgba(255, 255, 255, .12);
-            --accent: #4da3ff;
-            --good: #27d17f;
-            --radius: 16px;
-            --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+            --fondo: #120d0b;
+            --sofa: #261c15;
+            --crema: #d6ccc2;
+            --madera-clara: #a38d7d;
+            --amarillo-chill: #fdd100;
+            --rojo-suave: #8b2635;
         }
 
         * {
-            box-sizing: border-box
-        }
-
-        html,
-        body {
-            height: 100%
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             margin: 0;
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-            color: var(--text);
-            background:
-                radial-gradient(1200px 700px at 10% 10%, rgba(77, 163, 255, .18), transparent 55%),
-                radial-gradient(900px 600px at 90% 20%, rgba(39, 209, 127, .12), transparent 55%),
-                radial-gradient(1000px 700px at 50% 110%, rgba(255, 90, 122, .10), transparent 55%),
-                var(--bg);
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--fondo);
+            color: var(--crema);
+            background-image: radial-gradient(circle at 50% 0%, #3d2b1f 0%, transparent 70%);
+            min-height: 100vh;
         }
 
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            backdrop-filter: blur(14px);
-            background: rgba(11, 15, 26, .55);
-            border-bottom: 1px solid var(--line);
+        .hero-header {
+            text-align: center;
+            padding: 40px 20px 20px;
         }
 
-        .topbar-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            letter-spacing: .3px;
-            user-select: none;
-        }
-
-        .dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 999px;
-            background: var(--good);
-            box-shadow: 0 0 0 6px rgba(39, 209, 127, .12);
-        }
-
-        .search {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px;
-            border: 1px solid var(--line);
-            background: var(--panel);
-            border-radius: 999px;
-            min-width: 180px;
-        }
-
-        .search input {
-            width: 100%;
-            background: transparent;
-            border: 0;
-            outline: none;
-            color: var(--text);
-            font-size: 14px;
-        }
-
-        .pill {
-            padding: 8px 10px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: var(--panel);
-            color: var(--muted);
-            font-size: 12px;
-            white-space: nowrap;
-        }
-
-        .wrap {
-            max-width: 1200px;
-            margin: 18px auto 40px;
-            padding: 0 16px;
-            display: grid;
-            grid-template-columns: 1.55fr .95fr;
-            gap: 16px;
-        }
-
-        @media (max-width: 980px) {
-            .wrap {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: linear-gradient(180deg, var(--panel), rgba(255, 255, 255, .04));
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
-
-        .player-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 12px;
-            border-bottom: 1px solid var(--line);
-            background: rgba(255, 255, 255, .03);
-        }
-
-        .match {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .badge {
-            font-size: 12px;
-            padding: 6px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, .18);
-            background: rgba(77, 163, 255, .14);
-            color: rgba(255, 255, 255, .95);
-            white-space: nowrap;
-        }
-
-        .title {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .title b {
-            font-size: 14px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .title span {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-
-        .btn {
-            border: 1px solid var(--line);
-            background: var(--panel2);
-            color: var(--text);
-            padding: 9px 12px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: transform .12s ease, background .12s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .btn.primary {
-            border-color: rgba(77, 163, 255, .35);
-            background: rgba(77, 163, 255, .18);
-        }
-
-        .player {
+        .logo-container {
             position: relative;
+            display: inline-block;
+        }
+
+        .logo-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 30px;
+            object-fit: cover;
+            border: 4px solid var(--sofa);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+            transform: rotate(-2deg);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            background: var(--amarillo-chill);
+            color: #000;
+            padding: 8px 15px;
+            font-weight: 900;
+            font-size: 14px;
+            border-radius: 10px;
+            transform: rotate(5deg);
+            box-shadow: 5px 5px 0px var(--rojo-suave);
+        }
+
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .video-section {
+            margin-bottom: 40px;
+        }
+
+        .tv-frame {
+            background: #000;
             width: 100%;
             aspect-ratio: 16/9;
-            background: #050814;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            border: 8px solid var(--sofa);
         }
 
-        .player iframe {
-            position: absolute;
-            inset: 0;
+        .tv-frame iframe {
             width: 100%;
             height: 100%;
             border: 0;
         }
 
-        .player-foot {
-            padding: 10px 12px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 12px;
-            background: rgba(255, 255, 255, .02);
+        .channel-selector {
             display: flex;
-            justify-content: space-between;
-            gap: 10px;
             flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
         }
 
-        /* Sidebar */
-        .side .section-head {
-            padding: 12px;
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, .03);
-        }
-
-        .section-head b {
-            font-size: 13px
-        }
-
-        .section-head span {
-            font-size: 12px;
-            color: var(--muted)
-        }
-
-        .list {
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .channel {
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, .04);
-            border-radius: 14px;
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+        .channel-pill {
+            background: var(--sofa);
+            padding: 15px 25px;
+            border-radius: 50px;
             cursor: pointer;
-            transition: transform .12s ease, background .12s ease, border-color .12s ease;
-        }
-
-        .channel:hover {
-            transform: translateY(-1px);
-            background: rgba(255, 255, 255, .06);
-        }
-
-        .channel.active {
-            border-color: rgba(77, 163, 255, .40);
-            background: rgba(77, 163, 255, .14);
-        }
-
-        .ch-meta {
+            border: 2px solid transparent;
             display: flex;
             flex-direction: column;
-            gap: 2px;
-            min-width: 0;
+            align-items: center;
+            transition: all 0.3s ease;
+            min-width: 140px;
         }
 
-        .ch-meta b {
-            font-size: 13px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+        .channel-pill:hover {
+            transform: translateY(-5px);
+            background: #2f231b;
         }
 
-        .ch-meta span {
-            font-size: 12px;
-            color: var(--muted);
+        .channel-pill.active {
+            background: var(--amarillo-chill);
+            border-color: var(--crema);
+            transform: scale(1.05);
         }
 
-        .tag {
-            font-size: 12px;
-            padding: 6px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, .14);
-            color: rgba(255, 255, 255, .82);
-            white-space: nowrap;
+        .channel-pill.active span {
+            color: #000;
+        }
+
+        .channel-pill.active small {
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .channel-pill span {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .channel-pill small {
+            font-size: 11px;
+            color: var(--madera-clara);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            .logo-img {
+                width: 140px;
+                height: 140px;
+            }
+
+            .hero-header {
+                padding: 20px 10px;
+            }
+
+            .channel-pill {
+                flex: 1 1 40%;
+                padding: 12px;
+            }
+
+            .tv-frame {
+                border-width: 4px;
+            }
+        }
+
+        .footer-vibes {
+            text-align: center;
+            padding: 40px;
+            color: var(--madera-clara);
+            font-size: 14px;
+            font-style: italic;
         }
     </style>
 </head>
 
 <body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <div class="brand">
-                <div class="dot" aria-hidden="true"></div>
-                <span>Saiko Fulbito</span>
-            </div>
-
-            <div class="search" role="search">
-                <span style="color:var(--muted);font-size:13px;">🔎</span>
-                <input id="searchInput" type="search" placeholder="Buscar canal…" />
-            </div>
-
-            <div class="pill">📍 MTY, MX</div>
+    <header class="hero-header">
+        <div class="logo-container">
+            <img src="waifuazulcrema.png" alt="La Jefa" class="logo-img">
+            <div class="status-badge">¡SAIKO FULBITO!</div>
         </div>
     </header>
 
-    <main class="wrap">
-        <!-- PLAYER -->
-        <section class="card" aria-label="Reproductor">
-            <div class="player-head">
-                <div class="match">
-                    <span class="badge" id="badgeLabel">CANAL</span>
-                    <div class="title">
-                        <b id="channelName">Selecciona un canal</b>
-                        <span id="channelDesc">Elige uno del menú →</span>
-                    </div>
-                </div>
-
-                <div class="actions">
-                    <button class="btn primary" id="fsBtn" type="button">Pantalla completa</button>
-                </div>
+    <main class="content">
+        <section class="video-section">
+            <div class="tv-frame">
+                <iframe id="mainStream" src="about:blank" allowfullscreen></iframe>
             </div>
-
-            <div class="player" id="playerBox">
-                <iframe id="streamFrame" src="about:blank" scrolling="no" allowfullscreen
-                    allow="autoplay; fullscreen; picture-in-picture; encrypted-media" title="Streaming">
-                </iframe>
-            </div>
-
-            <div class="player-foot">
-                <span id="footLeft">Tip: usa el menú para cambiar canales.</span>
-                <span id="footRight">Se recomienda usar Ad-Block</span>
+            <div style="margin-top: 15px; text-align: center;">
+                <h3 id="currentTitle" style="margin:0; color: var(--amarillo-chill);">Selecciona un canal</h3>
+                <p id="currentDesc" style="margin:5px 0; font-size: 14px; color: var(--madera-clara);">Domingo de relax
+                    y fútbol</p>
             </div>
         </section>
 
-        <!-- MENU DE CANALES-->
-        <aside class="card side" aria-label="Canales">
-            <div class="section-head">
-                <b>Ehhh Canales, Canales!!! 🗣️🗣️</b>
-                <span id="countLabel">0</span>
+        <section>
+            <div class="channel-selector" id="pillBox">
             </div>
-            <div class="list" id="channelList"></div>
-        </aside>
+        </section>
     </main>
+
+    <footer class="footer-vibes">
+        "Nada como un viernes botanero"
+    </footer>
 
     <script>
         const CHANNELS = [
-            { id: "tudn", name: "TUDN México", desc: "Fútbol y deportes", tag: "Fulbo", src: 'https://embed.saohgdasregions.fun/embed2/tudn.html' },
-            { id: "tudn usa", name: "TUDN USA", desc: "Fútbol y deportes", tag: "Fulbo", src: "https://streamtp10.com/global1.php?stream=tudn_usa" },
-            { id: "azteca deportes", name: "Azteca Deportes", desc: "Fulbo", tag: "Chorizo Power", src: "https://embed.ksdjugfsddeports.com/embed2/aztecadeportes.html" }
+            { id: 1, name: "TUDN MX", info: "LIGA MX", src: 'https://embed.saohgdasregions.fun/embed2/tudn.html' },
+            { id: 2, name: "AZTECA 7", info: "LIGA MX", src: "https://embed.ksdjugfsddeports.com/embed2/aztecadeportes.html" },
+            { id: 3, name: "TUDN USA", info: "LIGA MX / Concachafa", src: "https://streamtp10.com/global1.php?stream=tudn_usa" }
         ];
 
-        const els = {
-            list: document.getElementById("channelList"),
-            count: document.getElementById("countLabel"),
-            search: document.getElementById("searchInput"),
-            frame: document.getElementById("streamFrame"),
-            box: document.getElementById("playerBox"),
-            name: document.getElementById("channelName"),
-            desc: document.getElementById("channelDesc"),
-            badge: document.getElementById("badgeLabel"),
-            fsBtn: document.getElementById("fsBtn"),
-            muteBtn: document.getElementById("muteBtn"),
-            footLeft: document.getElementById("footLeft"),
-        };
-
         let activeId = null;
+        const pillBox = document.getElementById('pillBox');
+        const frame = document.getElementById('mainStream');
+        const title = document.getElementById('currentTitle');
+        const desc = document.getElementById('currentDesc');
 
-        function renderList(filterText = "") {
-            const q = filterText.trim().toLowerCase();
-            const items = CHANNELS.filter(c =>
-                !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q)
-            );
-
-            els.count.textContent = `${items.length} canales`;
-            els.list.innerHTML = "";
-
-            for (const c of items) {
-                const div = document.createElement("div");
-                div.className = "channel" + (c.id === activeId ? " active" : "");
-                div.setAttribute("role", "button");
-                div.tabIndex = 0;
-                div.innerHTML = `
-          <div class="ch-meta">
-            <b title="${c.name}">${c.name}</b>
-            <span>${c.desc}</span>
-          </div>
-          <span class="tag">${c.tag}</span>
-        `;
-
-                const activate = () => setChannel(c.id);
-                div.addEventListener("click", activate);
-                div.addEventListener("keydown", (e) => {
-                    if (e.key === "Enter" || e.key === " ") activate();
-                });
-
-                els.list.appendChild(div);
-            }
+        function render() {
+            pillBox.innerHTML = '';
+            CHANNELS.forEach(c => {
+                const pill = document.createElement('div');
+                pill.className = `channel-pill ${c.id === activeId ? 'active' : ''}`;
+                pill.innerHTML = `<span>${c.name}</span><small>${c.info}</small>`;
+                pill.onclick = () => {
+                    activeId = c.id;
+                    frame.src = c.src;
+                    title.textContent = c.name;
+                    desc.textContent = `Viendo ahora: ${c.info}`;
+                    render();
+                };
+                pillBox.appendChild(pill);
+            });
         }
 
-        function setChannel(id) {
-            const c = CHANNELS.find(x => x.id === id);
-            if (!c) return;
-
-            activeId = id;
-
-            els.frame.src = c.src;
-            els.name.textContent = c.name;
-            els.desc.textContent = c.desc;
-            els.badge.textContent = "CANAL";
-            els.footLeft.textContent = `Reproduciendo: ${c.name}`;
-
-            renderList(els.search.value);
-        }
-
-        els.search.addEventListener("input", () => renderList(els.search.value));
-
-        els.fsBtn.addEventListener("click", async () => {
-            try {
-                if (!document.fullscreenElement) await els.box.requestFullscreen();
-                else await document.exitFullscreen();
-            } catch (e) {
-                alert("Fullscreen bloqueado por el navegador. Revisa permisos.");
-            }
-        });
-
-        // Inicial
-        renderList("");
-        // autoseleccionar el primero
-        if (CHANNELS.length) setChannel(CHANNELS[0].id);
+        // Auto-carga el primero
+        activeId = CHANNELS[0].id;
+        frame.src = CHANNELS[0].src;
+        title.textContent = CHANNELS[0].name;
+        desc.textContent = `Viendo ahora: ${CHANNELS[0].info}`;
+        render();
     </script>
 </body>
 
