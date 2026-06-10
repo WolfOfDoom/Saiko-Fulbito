@@ -4,15 +4,23 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="shortcut icon" href="world-cup.png" type="image/x-icon">
     <title>Saiko Fulbito</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --fondo: #120d0b;
-            --sofa: #261c15;
-            --crema: #d6ccc2;
-            --madera-clara: #a38d7d;
-            --amarillo-chill: #fdd100;
-            --rojo-suave: #8b2635;
+            --bg-base: #050505;
+            --bg-card: #121212;
+            --bg-card-hover: #1a1a1a;
+
+            --mx-verde: #009358;
+            --mx-rojo: #CE1126;
+            --mx-blanco: #F5F6F5;
+
+            --texto-principal: #EAEAEA;
+            --texto-secundario: #8A8A8A;
+
+            --sombra-oscura: 0 10px 30px rgba(0, 0, 0, 0.8);
         }
 
         * {
@@ -24,207 +32,400 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--fondo);
-            color: var(--crema);
-            background-image: radial-gradient(circle at 50% 0%, #3d2b1f 0%, transparent 70%);
+            background-color: var(--bg-base);
+            color: var(--texto-principal);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 50% -20%, #0a1f14 0%, var(--bg-base) 60%);
         }
 
+        /* --- ENCABEZADO --- */
         .hero-header {
             text-align: center;
-            padding: 40px 20px 20px;
+            padding: 50px 20px 30px;
         }
 
         .logo-container {
-            position: relative;
             display: inline-block;
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        @keyframes auraTricolor {
+            0% {
+                box-shadow: 0 0 30px rgba(0, 147, 88, 0.5), var(--sombra-oscura);
+            }
+
+            33% {
+                box-shadow: 0 0 30px rgba(245, 246, 245, 0.4), var(--sombra-oscura);
+            }
+
+            66% {
+                box-shadow: 0 0 30px rgba(206, 17, 38, 0.5), var(--sombra-oscura);
+            }
+
+            100% {
+                box-shadow: 0 0 30px rgba(0, 147, 88, 0.5), var(--sombra-oscura);
+            }
         }
 
         .logo-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 30px;
+            width: 130px;
+            height: 130px;
+            border-radius: 20px;
             object-fit: cover;
-            border: 4px solid var(--sofa);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
-            transform: rotate(-2deg);
+            background: #000;
+            animation: auraTricolor 6s infinite ease-in-out;
         }
 
-        /* --- NUEVA ANIMACIÓN --- */
-        @keyframes spin-playful {
-
-            0%,
-            85% {
-                transform: rotate(5deg);
-            }
-
-            /* Se queda quieto la mayoría del tiempo */
-            90% {
-                transform: rotate(370deg);
-            }
-
-            /* Giro rápido extra */
-            95% {
-                transform: rotate(360deg);
-            }
-
-            /* Rebote pequeño */
-            100% {
-                transform: rotate(365deg);
-            }
-
-            /* Vuelve a la posición original (5deg en la siguiente vuelta) */
+        /* --- TÍTULO --- */
+        .title-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
         }
 
-        .status-badge {
-            position: absolute;
-            bottom: -10px;
-            right: -10px;
-            background: var(--amarillo-chill);
-            color: #000;
-            padding: 8px 15px;
-            font-weight: 900;
-            font-size: 14px;
-            border-radius: 10px;
-            transform: rotate(5deg);
-            box-shadow: 5px 5px 0px var(--rojo-suave);
-            animation: spin-playful 8s ease-in-out infinite;
+        .title-line {
+            width: 50px;
+            height: 3px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, transparent, var(--mx-verde));
         }
 
-        /* ----------------------- */
+        .title-line.line-right {
+            background: linear-gradient(90deg, var(--mx-rojo), transparent);
+        }
 
+        .site-title {
+            margin: 0;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #F8F9F8;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            display: inline-block;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
         .content {
-            max-width: 1100px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 20px 40px;
+            flex: 1;
+            width: 100%;
         }
 
+        /* --- REPRODUCTOR --- */
         .video-section {
-            margin-bottom: 50px;
+            margin-bottom: 40px;
+        }
+
+        .tv-wrapper {
+            background: linear-gradient(145deg, #161616, #0d0d0d);
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: var(--sombra-oscura);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+        }
+
+        .tv-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--mx-verde), transparent);
+            opacity: 0.5;
         }
 
         .tv-frame {
             background: #000;
             width: 100%;
             aspect-ratio: 16/9;
-            border-radius: 20px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-            border: 8px solid var(--sofa);
+            border: 1px solid #000;
         }
 
         .tv-frame iframe {
             width: 100%;
             height: 100%;
             border: 0;
-        }
-
-        /* --- ESTILOS PARA LAS SECCIONES SEPARADAS --- */
-        .group-title {
-            color: var(--amarillo-chill);
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-            text-align: center;
-            text-transform: uppercase;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .group-title::before,
-        .group-title::after {
-            content: "";
-            height: 2px;
-            width: 30px;
-            background: var(--sofa);
             display: block;
         }
 
-        .channel-section {
-            margin-bottom: 50px;
-        }
-
-        /* ----------------------------------------- */
-
-        .channel-selector {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: center;
-        }
-
-        .channel-pill {
-            background: var(--sofa);
-            padding: 15px 25px;
-            border-radius: 50px;
-            cursor: pointer;
-            border: 2px solid transparent;
+        .stream-info {
+            margin-top: 20px;
+            padding: 0 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            transition: all 0.3s ease;
-            min-width: 140px;
         }
 
-        .channel-pill:hover {
-            transform: translateY(-5px);
-            background: #2f231b;
-        }
-
-        .channel-pill.active {
-            background: var(--amarillo-chill);
-            border-color: var(--crema);
-            transform: scale(1.05);
-        }
-
-        .channel-pill.active span {
-            color: #000;
-        }
-
-        .channel-pill.active small {
-            color: rgba(0, 0, 0, 0.6);
-        }
-
-        .channel-pill span {
+        .stream-info h3 {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            font-size: 22px;
+            color: var(--mx-blanco);
             font-weight: 700;
-            font-size: 16px;
         }
 
-        .channel-pill small {
-            font-size: 11px;
-            color: var(--madera-clara);
+        .stream-info p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: var(--mx-verde);
+            letter-spacing: 1px;
             text-transform: uppercase;
         }
 
-        @media (max-width: 600px) {
-            .logo-img {
-                width: 140px;
-                height: 140px;
+        /* --- CANALES --- */
+        .channel-section {
+            margin-bottom: 40px;
+        }
+
+        .group-title {
+            color: var(--texto-secundario);
+            font-weight: 600;
+            margin: 0 0 20px 5px;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .group-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent);
+        }
+
+        .channel-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        /* --- BOTONES CON ANIMACIÓN ONDA TRICOLOR --- */
+        .channel-pill {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            -webkit-mask-image: -webkit-radial-gradient(white, black);
+            isolation: isolate;
+        }
+
+        .channel-pill:hover {
+            transform: translateY(-2px);
+            background-color: var(--bg-card-hover);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .ripple-layer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .layer-green {
+            background-color: var(--mx-verde);
+        }
+
+        .layer-white {
+            background-color: var(--mx-blanco);
+        }
+
+        .layer-red {
+            background-color: var(--mx-rojo);
+        }
+
+        .channel-pill.active .layer-green {
+            animation: rippleExpandGreen 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .channel-pill.active .layer-white {
+            animation: rippleExpandWhite 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
+        }
+
+        .channel-pill.active .layer-red {
+            animation: rippleExpandRed 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+        }
+
+        @keyframes rippleExpandGreen {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
             }
 
-            .hero-header {
-                padding: 20px 10px;
-            }
-
-            .channel-pill {
-                flex: 1 1 40%;
-                padding: 12px;
-            }
-
-            .tv-frame {
-                border-width: 4px;
+            100% {
+                transform: translate(-50%, -50%) scale(1);
             }
         }
 
-        .footer-vibes {
+        @keyframes rippleExpandWhite {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1.02);
+            }
+        }
+
+        @keyframes rippleExpandRed {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .pill-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .pill-content span {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--texto-principal);
+            margin-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .pill-content small {
+            font-size: 12px;
+            color: var(--texto-secundario);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .channel-pill.active .pill-content span,
+        .channel-pill.active .pill-content small {
+            color: #ffffff;
+            transition-delay: 0.35s;
+        }
+
+        /* --- FOOTER --- */
+        .site-footer {
+            margin-top: auto;
+            background: linear-gradient(to top, #020202, var(--bg-base));
+            padding: 40px 20px;
             text-align: center;
-            padding: 40px;
-            color: var(--madera-clara);
-            font-size: 14px;
-            font-style: italic;
+            position: relative;
+        }
+
+        .site-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    var(--mx-verde) 35%,
+                    var(--mx-blanco) 50%,
+                    var(--mx-rojo) 65%,
+                    transparent 100%);
+            opacity: 0.6;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-content:hover {
+            opacity: 1;
+        }
+
+        .footer-logo {
+            height: 55px;
+            width: auto;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .footer-content:hover .footer-logo {
+            opacity: 1;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.15));
+        }
+
+        .footer-text {
+            color: var(--texto-secundario);
+            font-size: 15px;
+            line-height: 1.5;
+            letter-spacing: 0.5px;
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .footer-text strong {
+            color: var(--texto-principal);
+            font-weight: 800;
+        }
+
+        @media (max-width: 600px) {
+            .channel-selector {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .hero-header {
+                padding: 30px 15px 20px;
+            }
+
+            .logo-img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .tv-wrapper {
+                padding: 5px;
+                border-radius: 12px;
+            }
+
+            .channel-pill {
+                padding: 12px;
+            }
+
+            .site-title {
+                font-size: 26px;
+            }
+
+            .title-line {
+                width: 30px;
+            }
         }
     </style>
 </head>
@@ -232,76 +433,94 @@
 <body>
     <header class="hero-header">
         <div class="logo-container">
-            <img src="waifuazulcrema.png" alt="La Jefa" class="logo-img">
-            <div class="status-badge">¡SAIKO FULBITO!</div>
+            <img src="waifumundialista.png" alt="Saiko" class="logo-img">
+        </div>
+        <br>
+        <div class="title-wrapper">
+            <div class="title-line line-left"></div>
+            <h1 class="site-title">Saiko Fulbito</h1>
+            <div class="title-line line-right"></div>
         </div>
     </header>
 
     <main class="content">
         <section class="video-section">
-            <div class="tv-frame">
-                <iframe id="mainStream" src="about:blank" allowfullscreen></iframe>
+            <div class="tv-wrapper">
+                <div class="tv-frame">
+                    <iframe id="mainStream" src="about:blank" allowfullscreen></iframe>
+                </div>
             </div>
-            <div style="margin-top: 15px; text-align: center;">
-                <h3 id="currentTitle" style="margin:0; color: var(--amarillo-chill);">Selecciona un canal</h3>
-                <p id="currentDesc" style="margin:5px 0; font-size: 14px; color: var(--madera-clara);">Domingo de relax
-                    y fútbol</p>
+            <div class="stream-info">
+                <h3 id="currentTitle">Cargando...</h3>
+                <p id="currentDesc">Preparando señal</p>
             </div>
         </section>
 
         <section class="channel-section">
-            <h3 class="group-title">Deportes en Vivo</h3>
+            <h3 class="group-title">Canchas (Deportes)</h3>
             <div class="channel-selector" id="sportsPills">
             </div>
         </section>
 
         <section class="channel-section">
-            <h3 class="group-title">Pelis y Relax</h3>
+            <h3 class="group-title">Medio Tiempo (Entretenimiento)</h3>
             <div class="channel-selector" id="moviePills">
             </div>
         </section>
     </main>
 
-    <footer class="footer-vibes">
-        "Nada como un viernes botanero"
+    <footer class="site-footer">
+        <div class="footer-content">
+            <img src="WC26_Logo.png" alt="Mundial 2026" class="footer-logo">
+            <p class="footer-text">
+                <strong>1% de posibilidades.</strong><br>
+                <strong>99% de fe.</strong>
+            </p>
+        </div>
     </footer>
 
     <script>
         const CHANNELS = [
-            { id: 1, type: 'sports', name: "TUDN MX", info: "LIGA MX", src: 'https://embed.saohgdasregions.fun/embed2/tudn.html' },
-            { id: 2, type: 'sports', name: "AZTECA 7", info: "LIGA MX", src: "https://embed.ksdjugfsddeports.com/embed2/aztecadeportes.html" },
-            { id: 3, type: 'sports', name: "TUDN USA", info: "LIGA MX / Concachafa", src: "https://streamtp10.com/global1.php?stream=tudn_usa" },
-            { id: 4, type: 'sports', name: "Movistar LaLiga", info: "Futbol Vital", src: "https://embed.saohgdasregions.fun/embed2/movistarlaliga.html" },
-            { id: 5, type: 'sports', name: "FoxSports MX", info: "Deportes", src: "https://embed.saohgdasregions.fun/embed2/foxsportsmexico.html" },
-            // type: 'movies'
+            { id: 1, type: 'sports', name: "TUDN MX", info: "MUNDIAL", src: 'https://dlhd.pk/stream/stream-935.php' },
+            { id: 2, type: 'sports', name: "CANAL 5", info: "MUNDIAL", src: "https://streamtpday1.xyz/global2.php?stream=canal5mx" },
+            { id: 3, type: 'sports', name: "TUDN USA", info: "MUNDIAL", src: "https://streamtpday1.xyz/global2.php?stream=tudn_usa" },
+            { id: 4, type: 'sports', name: "ViX+", info: "MUNDIAL", src: "https://stream-xhd.com/live1.php?stream=vix1" },
+            { id: 5, type: 'sports', name: "Fox ONE", info: "Deportes", src: "https://streamtpday1.xyz/global2.php?stream=foxone" },
             { id: 6, type: 'movies', name: "Star Channel", info: "Películas", src: "https://embed.saohgdasregions.fun/embed2/starchannel.html" },
             { id: 7, type: 'movies', name: "Warner Bros TV", info: "Cine", src: "https://embed.saohgdasregions.fun/embed2/warnerchannel.html" },
             { id: 8, type: 'movies', name: "Cartoon Network", info: "Caricaturas", src: "https://embed.saohgdasregions.fun/embed2/cartoonnetwork.html" }
         ];
 
         let activeId = null;
-        // Referencias a LOS DOS contenedores nuevos
         const sportsContainer = document.getElementById('sportsPills');
         const moviesContainer = document.getElementById('moviePills');
-
         const frame = document.getElementById('mainStream');
         const title = document.getElementById('currentTitle');
         const desc = document.getElementById('currentDesc');
 
         function renderButtons(container, typeFilter) {
             container.innerHTML = '';
-            // Filtros por tipo xd
             const filteredChannels = CHANNELS.filter(c => c.type === typeFilter);
 
             filteredChannels.forEach(c => {
                 const pill = document.createElement('div');
                 pill.className = `channel-pill ${c.id === activeId ? 'active' : ''}`;
-                pill.innerHTML = `<span>${c.name}</span><small>${c.info}</small>`;
+
+                pill.innerHTML = `
+                    <div class="ripple-layer layer-green"></div>
+                    <div class="ripple-layer layer-white"></div>
+                    <div class="ripple-layer layer-red"></div>
+                    <div class="pill-content">
+                        <span>${c.name}</span>
+                        <small>${c.info}</small>
+                    </div>
+                `;
+
                 pill.onclick = () => {
                     activeId = c.id;
                     frame.src = c.src;
                     title.textContent = c.name;
-                    desc.textContent = `Viendo ahora: ${c.info}`;
+                    desc.textContent = c.info;
                     renderAll();
                 };
                 container.appendChild(pill);
@@ -313,13 +532,11 @@
             renderButtons(moviesContainer, 'movies');
         }
 
-        // Auto-carga el primero veah
         activeId = CHANNELS[0].id;
         frame.src = CHANNELS[0].src;
         title.textContent = CHANNELS[0].name;
-        desc.textContent = `Viendo ahora: ${CHANNELS[0].info}`;
+        desc.textContent = CHANNELS[0].info;
 
-        // Incia todo el render
         renderAll();
     </script>
 </body>
