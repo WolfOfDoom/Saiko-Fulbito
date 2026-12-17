@@ -37,43 +37,42 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-image: radial-gradient(circle at 50% -20%, #1f1d0a 0%, var(--bg-base) 60%);
+            background-image: radial-gradient(circle at 50% -10%, #1f1d0a 0%, var(--bg-base) 55%);
         }
 
-        /* --- ENCABEZADO --- */
+        /* --- ENCABEZADO COMPACTO --- */
         .hero-header {
-            text-align: center;
-            padding: 50px 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 18px 20px 14px;
         }
 
         .logo-container {
-            display: inline-block;
+            display: inline-flex;
             position: relative;
-            margin-bottom: 25px;
         }
 
         @keyframes auraTricolor {
             0% {
-                box-shadow: 0 0 30px rgba(239, 255, 15, 0.5), var(--sombra-oscura);
+                box-shadow: 0 0 22px rgba(239, 255, 15, 0.45), var(--sombra-oscura);
             }
-
             33% {
-                box-shadow: 0 0 30px rgba(246, 246, 245, 0.4), var(--sombra-oscura);
+                box-shadow: 0 0 22px rgba(246, 246, 245, 0.35), var(--sombra-oscura);
             }
-
             66% {
-                box-shadow: 0 0 30px rgba(17, 52, 206, 0.5), var(--sombra-oscura);
+                box-shadow: 0 0 22px rgba(17, 52, 206, 0.45), var(--sombra-oscura);
             }
-
             100% {
-                box-shadow: 0 0 30px rgba(241, 255, 46, 0.5), var(--sombra-oscura);
+                box-shadow: 0 0 22px rgba(241, 255, 46, 0.45), var(--sombra-oscura);
             }
         }
 
         .logo-img {
-            width: 130px;
-            height: 130px;
-            border-radius: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
             object-fit: cover;
             background: #000;
             animation: auraTricolor 6s infinite ease-in-out;
@@ -84,12 +83,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            position: relative;
+            gap: 14px;
         }
 
         .title-line {
-            width: 50px;
+            width: 40px;
             height: 3px;
             border-radius: 5px;
             background: linear-gradient(90deg, transparent, var(--mx-verde));
@@ -102,34 +100,36 @@
         .site-title {
             margin: 0;
             font-family: 'Nunito', 'Segoe UI', sans-serif;
-            font-size: 32px;
+            font-size: 26px;
             font-weight: 800;
             color: #F8F9F8;
             letter-spacing: 1px;
             text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            display: inline-block;
         }
 
-        /* --- CONTENEDOR PRINCIPAL --- */
+        /* --- CONTENEDOR PRINCIPAL CENTRADO --- */
         .content {
-            max-width: 1400px;
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 0 20px 40px;
+            padding: 0 20px 30px;
             flex: 1;
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        /* --- REPRODUCTOR --- */
+        /* --- REPRODUCTOR PROTAGONISTA --- */
         .video-section {
-            margin-bottom: 40px;
+            margin-bottom: 24px;
         }
 
         .tv-wrapper {
             background: linear-gradient(145deg, #161616, #0d0d0d);
-            padding: 10px;
+            padding: 8px;
             border-radius: 16px;
             box-shadow: var(--sombra-oscura);
-            border: 1px solid rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             position: relative;
         }
 
@@ -141,14 +141,16 @@
             right: 10%;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--mx-verde), transparent);
-            opacity: 0.5;
+            opacity: 0.55;
         }
 
         .tv-frame {
             background: #000;
             width: 100%;
             aspect-ratio: 16/9;
-            border-radius: 8px;
+            max-height: 70vh;
+            margin: 0 auto;
+            border-radius: 10px;
             overflow: hidden;
             border: 1px solid #000;
         }
@@ -161,39 +163,41 @@
         }
 
         .stream-info {
-            margin-top: 20px;
+            margin-top: 12px;
             padding: 0 10px;
             display: flex;
-            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            gap: 12px;
         }
 
         .stream-info h3 {
             margin: 0;
             font-family: 'Nunito', sans-serif;
-            font-size: 22px;
+            font-size: 20px;
             color: var(--mx-blanco);
             font-weight: 700;
         }
 
         .stream-info p {
-            margin: 5px 0 0 0;
-            font-size: 14px;
+            margin: 0;
+            font-size: 13px;
             color: var(--mx-verde);
             letter-spacing: 1px;
             text-transform: uppercase;
+            font-weight: 700;
         }
 
         /* --- CANALES --- */
         .channel-section {
-            margin-bottom: 40px;
+            margin-bottom: 24px;
         }
 
         .group-title {
             color: var(--texto-secundario);
             font-weight: 600;
-            margin: 0 0 20px 5px;
-            font-size: 15px;
+            margin: 0 0 12px 4px;
+            font-size: 13px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             display: flex;
@@ -205,20 +209,20 @@
             content: '';
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent);
         }
 
         .channel-selector {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
         }
 
         /* --- BOTONES CON ANIMACIÓN ONDA TRICOLOR --- */
         .channel-pill {
             background: var(--bg-card);
             border-radius: 12px;
-            padding: 16px;
+            padding: 12px 14px;
             cursor: pointer;
             position: relative;
             overflow: hidden;
@@ -272,33 +276,18 @@
         }
 
         @keyframes rippleExpandGreen {
-            0% {
-                transform: translate(-50%, -50%) scale(0);
-            }
-
-            100% {
-                transform: translate(-50%, -50%) scale(1);
-            }
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
         }
 
         @keyframes rippleExpandWhite {
-            0% {
-                transform: translate(-50%, -50%) scale(0);
-            }
-
-            100% {
-                transform: translate(-50%, -50%) scale(1.02);
-            }
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1.02); }
         }
 
         @keyframes rippleExpandRed {
-            0% {
-                transform: translate(-50%, -50%) scale(0);
-            }
-
-            100% {
-                transform: translate(-50%, -50%) scale(1.05);
-            }
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1.05); }
         }
 
         .pill-content {
@@ -312,14 +301,14 @@
         .pill-content span {
             font-family: 'Nunito', sans-serif;
             font-weight: 700;
-            font-size: 16px;
+            font-size: 15px;
             color: var(--texto-principal);
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             transition: color 0.3s ease;
         }
 
         .pill-content small {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--texto-secundario);
             font-weight: 500;
             transition: color 0.3s ease;
@@ -335,7 +324,7 @@
         .site-footer {
             margin-top: auto;
             background: linear-gradient(to top, #020202, var(--bg-base));
-            padding: 40px 20px;
+            padding: 25px 20px;
             text-align: center;
             position: relative;
         }
@@ -360,7 +349,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
             opacity: 0.8;
             transition: opacity 0.3s;
         }
@@ -370,7 +359,7 @@
         }
 
         .footer-logo {
-            height: 55px;
+            height: 48px;
             width: auto;
             opacity: 0.7;
             transition: all 0.3s ease;
@@ -383,7 +372,7 @@
 
         .footer-text {
             color: var(--texto-secundario);
-            font-size: 15px;
+            font-size: 14px;
             line-height: 1.5;
             letter-spacing: 0.5px;
             margin: 0;
@@ -402,12 +391,13 @@
             }
 
             .hero-header {
-                padding: 30px 15px 20px;
+                padding: 15px 15px 10px;
+                gap: 12px;
             }
 
             .logo-img {
-                width: 100px;
-                height: 100px;
+                width: 44px;
+                height: 44px;
             }
 
             .tv-wrapper {
@@ -415,16 +405,12 @@
                 border-radius: 12px;
             }
 
-            .channel-pill {
-                padding: 12px;
-            }
-
             .site-title {
-                font-size: 26px;
+                font-size: 22px;
             }
 
             .title-line {
-                width: 30px;
+                width: 24px;
             }
         }
     </style>
@@ -435,7 +421,6 @@
         <div class="logo-container">
             <img src="waifuazulcrema2627.png" alt="Saiko" class="logo-img">
         </div>
-        <br>
         <div class="title-wrapper">
             <div class="title-line line-left"></div>
             <h1 class="site-title">Saiko Fulbito</h1>
@@ -446,9 +431,12 @@
     <main class="content">
         <section class="video-section">
             <div class="tv-wrapper">
-                <div class="tv-frame">
-                    <iframe id="mainStream" src="about:blank" allow="autoplay; encrypted-media; fullscreen"
-                        allowfullscreen></iframe>
+                <div class="tv-frame" id="tvFrame">
+                    <iframe id="mainStream" src="about:blank"
+                        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                        allowfullscreen
+                        webkitallowfullscreen
+                        mozallowfullscreen></iframe>
                 </div>
             </div>
             <div class="stream-info">
@@ -459,14 +447,12 @@
 
         <section class="channel-section">
             <h3 class="group-title">Canchas</h3>
-            <div class="channel-selector" id="sportsPills">
-            </div>
+            <div class="channel-selector" id="sportsPills"></div>
         </section>
 
         <section class="channel-section">
             <h3 class="group-title">Medio Tiempo</h3>
-            <div class="channel-selector" id="moviePills">
-            </div>
+            <div class="channel-selector" id="moviePills"></div>
         </section>
     </main>
 
@@ -481,15 +467,14 @@
 
     <script>
         const CHANNELS = [
-            { id: 1, type: 'sports', name: "TUDN MX", info: "MUNDIAL", src: 'https://dlhd.pk/stream/stream-935.php' },
-            { id: 2, type: 'sports', name: "CANAL 5", info: "MUNDIAL", src: "https://dlhd.pk/stream/stream-936.php" },
-            { id: 3, type: 'sports', name: "Telemundo", info: "MUNDIAL", src: "https://dlhd.pk/stream/stream-131.php" },
-            { id: 4, type: 'sports', name: "Azteca 7", info: "MUNDIAL", src: "https://dlhd.pk/stream/stream-844.php" },
-            { id: 5, type: 'sports', name: "TUDN USA", info: "MUNDIAL", src: "https://dlhd.pk/stream/stream-66.php" },
-            { id: 6, type: 'sports', name: "DSports", info: "MUNDIAL", src: "https://playvi.click/premier3.php" },
-            { id: 7, type: 'movies', name: "Star Channel", info: "Películas", src: "https://embed.saohgdasregions.fun/embed2/starchannel.html" },
-            { id: 8, type: 'movies', name: "Warner Bros TV", info: "Cine", src: "https://embed.saohgdasregions.fun/embed2/warnerchannel.html" },
-            { id: 9, type: 'movies', name: "Cartoon Network", info: "Caricaturas", src: "https://embed.saohgdasregions.fun/embed2/cartoonnetwork.html" }
+            { id: 1, type: 'sports', name: "TUDN MX", info: "LIGA MX", src: 'https://dlhd.pk/stream/stream-935.php' },
+            { id: 2, type: 'sports', name: "CANAL 5", info: "LIGA MX", src: "https://dlhd.pk/stream/stream-936.php" },
+            { id: 3, type: 'sports', name: "Telemundo", info: "LIGA MX", src: "https://dlhd.pk/stream/stream-131.php" },
+            { id: 4, type: 'sports', name: "Azteca 7", info: "LIGA MX", src: "https://dlhd.pk/stream/stream-844.php" },
+            { id: 5, type: 'sports', name: "TUDN USA", info: "LIGA/Concachafa", src: "https://dlhd.pk/stream/stream-66.php" },
+            { id: 6, type: 'movies', name: "Star Channel", info: "Películas", src: "https://embed.saohgdasregions.fun/embed2/starchannel.html" },
+            { id: 7, type: 'movies', name: "Warner Bros TV", info: "Cine", src: "https://embed.saohgdasregions.fun/embed2/warnerchannel.html" },
+            { id: 8, type: 'movies', name: "Cartoon Network", info: "Caricaturas", src: "https://embed.saohgdasregions.fun/embed2/cartoonnetwork.html" }
         ];
 
         let activeId = null;
