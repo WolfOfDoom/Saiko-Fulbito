@@ -4,12 +4,13 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <!-- Favicon futbolístico SVG en línea (alto contraste en cualquier pestaña) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffffff' stroke='%23050505' stroke-width='6'/%3E%3Cpolygon points='50,24 68,38 61,60 39,60 32,38' fill='%23050505'/%3E%3Cpath d='M50 24V4M68 38l19-6M61 60l14 19M39 60L25 79M32 38L13 32' stroke='%23050505' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
     <title>Saiko Fulbito</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #050505;
+            --bg-base: #000000;
             --bg-card: #121212;
             --bg-card-hover: #1a1a1a;
 
@@ -20,7 +21,7 @@
             --texto-principal: #EAEAEA;
             --texto-secundario: #8A8A8A;
 
-            --sombra-oscura: 0 10px 30px rgba(0, 0, 0, 0.8);
+            --sombra-oscura: 0 10px 30px rgba(0, 0, 0, 0.85);
         }
 
         * {
@@ -37,15 +38,14 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-image: radial-gradient(circle at 50% -10%, #1f1d0a 0%, var(--bg-base) 55%);
         }
 
-        /* --- ENCABEZADO COMPACTO --- */
+        /* --- ENCABEZADO COMPACTO Y LIMPIO --- */
         .hero-header {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 16px;
             padding: 18px 20px 14px;
         }
 
@@ -78,25 +78,7 @@
             animation: auraTricolor 6s infinite ease-in-out;
         }
 
-        /* --- TÍTULO --- */
-        .title-wrapper {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-        }
-
-        .title-line {
-            width: 40px;
-            height: 3px;
-            border-radius: 5px;
-            background: linear-gradient(90deg, transparent, var(--mx-verde));
-        }
-
-        .title-line.line-right {
-            background: linear-gradient(90deg, var(--mx-rojo), transparent);
-        }
-
+        /* --- TÍTULO SIN ADORNOS --- */
         .site-title {
             margin: 0;
             font-family: 'Nunito', 'Segoe UI', sans-serif;
@@ -145,6 +127,7 @@
         }
 
         .tv-frame {
+            position: relative;
             background: #000;
             width: 100%;
             aspect-ratio: 16/9;
@@ -160,6 +143,29 @@
             height: 100%;
             border: 0;
             display: block;
+        }
+
+        /* --- BOTÓN PROPIO DE FULLSCREEN --- */
+        .fs-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            z-index: 10;
+            background: rgba(5, 5, 5, 0.78);
+            color: var(--mx-blanco);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, transform 0.15s;
+        }
+
+        .fs-btn:hover {
+            background: rgba(0, 0, 0, 0.95);
+            border-color: var(--mx-verde);
+            transform: scale(1.05);
         }
 
         .stream-info {
@@ -229,7 +235,6 @@
             border: none;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-            -webkit-mask-image: -webkit-radial-gradient(white, black);
             isolation: isolate;
         }
 
@@ -323,7 +328,7 @@
         /* --- FOOTER --- */
         .site-footer {
             margin-top: auto;
-            background: linear-gradient(to top, #020202, var(--bg-base));
+            background: var(--bg-base);
             padding: 25px 20px;
             text-align: center;
             position: relative;
@@ -408,10 +413,6 @@
             .site-title {
                 font-size: 22px;
             }
-
-            .title-line {
-                width: 24px;
-            }
         }
     </style>
 </head>
@@ -421,11 +422,7 @@
         <div class="logo-container">
             <img src="waifuazulcrema2627.png" alt="Saiko" class="logo-img">
         </div>
-        <div class="title-wrapper">
-            <div class="title-line line-left"></div>
-            <h1 class="site-title">Saiko Fulbito</h1>
-            <div class="title-line line-right"></div>
-        </div>
+        <h1 class="site-title">Saiko Fulbito</h1>
     </header>
 
     <main class="content">
@@ -437,6 +434,7 @@
                         allowfullscreen
                         webkitallowfullscreen
                         mozallowfullscreen></iframe>
+                    <button class="fs-btn" id="fsBtn" title="Pantalla completa">⛶</button>
                 </div>
             </div>
             <div class="stream-info">
@@ -483,6 +481,26 @@
         const frame = document.getElementById('mainStream');
         const title = document.getElementById('currentTitle');
         const desc = document.getElementById('currentDesc');
+        const tvFrame = document.getElementById('tvFrame');
+        const fsBtn = document.getElementById('fsBtn');
+
+        fsBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                if (tvFrame.requestFullscreen) {
+                    tvFrame.requestFullscreen();
+                } else if (tvFrame.webkitRequestFullscreen) {
+                    tvFrame.webkitRequestFullscreen();
+                } else if (tvFrame.msRequestFullscreen) {
+                    tvFrame.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            }
+        });
 
         function renderButtons(container, typeFilter) {
             container.innerHTML = '';
