@@ -224,7 +224,7 @@
             gap: 12px;
         }
 
-        /* --- BOTONES CON ANIMACIÓN ONDA TRICOLOR --- */
+        /* --- BOTONES CON ANIMACIÓN ONDA TRICOLOR (SIN SANGRADO BLANCO) --- */
         .channel-pill {
             background: var(--bg-card);
             border-radius: 12px;
@@ -232,6 +232,7 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            clip-path: inset(0 round 12px);
             border: none;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
@@ -292,7 +293,7 @@
 
         @keyframes rippleExpandRed {
             0% { transform: translate(-50%, -50%) scale(0); }
-            100% { transform: translate(-50%, -50%) scale(1.05); }
+            100% { transform: translate(-50%, -50%) scale(1.15); }
         }
 
         .pill-content {
@@ -420,7 +421,7 @@
 <body>
     <header class="hero-header">
         <div class="logo-container">
-            <img src="waifuazulcrema2627.png" alt="Saiko" class="logo-img">
+            <img src="waifuazulcrema2627fem.png" alt="Saiko" class="logo-img">
         </div>
         <h1 class="site-title">Saiko Fulbito</h1>
     </header>
